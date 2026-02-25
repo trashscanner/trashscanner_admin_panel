@@ -1,5 +1,36 @@
 basePath: /api/v1
 definitions:
+  dto.AdminUserDetailResponse:
+    properties:
+      avatar:
+        type: string
+      created_at:
+        type: string
+      deleted:
+        type: boolean
+      id:
+        type: string
+      last_login_at:
+        type: string
+      limit:
+        type: integer
+      login:
+        type: string
+      name:
+        type: string
+      offset:
+        type: integer
+      predictions:
+        items:
+          $ref: '#/definitions/dto.PredictionResponse'
+        type: array
+      role:
+        $ref: '#/definitions/models.Role'
+      stat:
+        $ref: '#/definitions/dto.StatResponse'
+      updated_at:
+        type: string
+    type: object
   dto.AdminUserListResponse:
     properties:
       limit:
@@ -428,6 +459,57 @@ paths:
           schema:
             $ref: '#/definitions/errlocal.ErrInternal'
       summary: Create user as admin
+      tags:
+      - admin
+  /api/v1/admin/users/{user_id}:
+    get:
+      consumes:
+      - application/json
+      description: Get a single user with their stats and predictions (scans)
+      parameters:
+      - description: User ID (UUID)
+        in: path
+        name: user_id
+        required: true
+        type: string
+      - default: 0
+        description: Predictions offset
+        in: query
+        name: offset
+        type: integer
+      - default: 100
+        description: Predictions limit
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AdminUserDetailResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/errlocal.ErrBadRequest'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/errlocal.ErrUnauthorized'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/errlocal.ErrForbidden'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/errlocal.ErrNotFound'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/errlocal.ErrInternal'
+      summary: Get user by ID
       tags:
       - admin
   /health:

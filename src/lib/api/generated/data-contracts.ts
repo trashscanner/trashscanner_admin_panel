@@ -18,6 +18,22 @@ export type DeleteUsersError =
   | ErrlocalErrNotFound
   | ErrlocalErrInternal;
 
+export interface DtoAdminUserDetailResponse {
+  avatar?: string;
+  created_at?: string;
+  deleted?: boolean;
+  id?: string;
+  last_login_at?: string;
+  limit?: number;
+  login?: string;
+  name?: string;
+  offset?: number;
+  predictions?: DtoPredictionResponse[];
+  role?: ModelsRole;
+  stat?: DtoStatResponse;
+  updated_at?: string;
+}
+
 export interface DtoAdminUserListResponse {
   limit?: number;
   offset?: number;
@@ -361,6 +377,30 @@ export type V1AdminUsersCreateError =
   | ErrlocalErrForbidden
   | ErrlocalErrConflict
   | ErrlocalErrInternal;
+
+export type V1AdminUsersDetailData = DtoAdminUserDetailResponse;
+
+export type V1AdminUsersDetailError =
+  | ErrlocalErrBadRequest
+  | ErrlocalErrUnauthorized
+  | ErrlocalErrForbidden
+  | ErrlocalErrNotFound
+  | ErrlocalErrInternal;
+
+export interface V1AdminUsersDetailParams {
+  /**
+   * Predictions limit
+   * @default 100
+   */
+  limit?: number;
+  /**
+   * Predictions offset
+   * @default 0
+   */
+  offset?: number;
+  /** User ID (UUID) */
+  userId: string;
+}
 
 export type V1AdminUsersListData = DtoAdminUserListResponse;
 

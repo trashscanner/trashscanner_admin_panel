@@ -14,6 +14,9 @@ import {
   DtoCreateAdminRequest,
   V1AdminUsersCreateData,
   V1AdminUsersCreateError,
+  V1AdminUsersDetailData,
+  V1AdminUsersDetailError,
+  V1AdminUsersDetailParams,
   V1AdminUsersListData,
   V1AdminUsersListError,
   V1AdminUsersListParams,
@@ -39,6 +42,26 @@ export class Api<
       path: `/api/v1/admin/users`,
       method: "POST",
       body: request,
+      type: ContentType.Json,
+      format: "json",
+      ...params,
+    });
+  /**
+   * @description Get a single user with their stats and predictions (scans)
+   *
+   * @tags admin
+   * @name V1AdminUsersDetail
+   * @summary Get user by ID
+   * @request GET:/api/v1/admin/users/{user_id}
+   */
+  v1AdminUsersDetail = (
+    { userId, ...query }: V1AdminUsersDetailParams,
+    params: RequestParams = {},
+  ) =>
+    this.request<V1AdminUsersDetailData, V1AdminUsersDetailError>({
+      path: `/api/v1/admin/users/${userId}`,
+      method: "GET",
+      query: query,
       type: ContentType.Json,
       format: "json",
       ...params,
