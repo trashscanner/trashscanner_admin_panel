@@ -15,6 +15,35 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 12px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.users-list-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.search-input {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 0.85rem;
+  width: 240px;
+  transition: border-color 0.2s ease, outline 0.2s ease;
+}
+
+.search-input:focus {
+  outline: 2px solid rgba(29, 185, 84, 0.25);
+  border-color: rgba(29, 185, 84, 0.45);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
 }
 
 .stat-value {

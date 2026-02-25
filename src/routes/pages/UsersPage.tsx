@@ -20,8 +20,18 @@ function formatDate(value?: string) {
   });
 }
 
+function matchesSearch(user: AdminUserResponse, query: string): boolean {
+  const q = query.toLowerCase();
+  const name = (user.name ?? "").toLowerCase();
+  const login = (user.login ?? "").toLowerCase();
+  const role = (user.role ?? "").toLowerCase();
+  const status = (user.stat?.status ?? "").toLowerCase();
+  return name.includes(q) || login.includes(q) || role.includes(q) || status.includes(q);
+}
+
 export function UsersPage() {
   const [page, setPage] = useState(0);
+  const [search, setSearch] = useState("");
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["admin-users", page],
@@ -33,15 +43,20 @@ export function UsersPage() {
     placeholderData: keepPreviousData,
   });
 
-  const users = useMemo(() => data?.users ?? [], [data?.users]);
+  const allUsers = useMemo(() => data?.users ?? [], [data?.users]);
   const total = data?.total_count ?? 0;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
+  const filteredUsers = useMemo(() => {
+    if (!search.trim()) return allUsers;
+    return allUsers.filter((u) => matchesSearch(u, search.trim()));
+  }, [allUsers, search]);
+
   const summary = useMemo(() => {
-    const admins = users.filter((user) => user.role === "admin").length;
-    const active = users.filter((user) => !user.deleted).length;
+    const admins = allUsers.filter((user) => user.role === "admin").length;
+    const active = allUsers.filter((user) => !user.deleted).length;
     return { admins, active };
-  }, [users]);
+  }, [allUsers]);
 
   return (
     <div className="grid">
@@ -76,9 +91,18 @@ export function UsersPage() {
       <section className="surface fade-in">
         <div className="users-list-header">
           <strong>User list</strong>
-          <span className="muted">
-            Page {page + 1} of {totalPages}
-          </span>
+          <div className="users-list-controls">
+            <input
+              className="search-input"
+              type="search"
+              placeholder="Filter by name, login, role..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+            <span className="muted">
+              Page {page + 1} of {totalPages}
+            </span>
+          </div>
         </div>
 
         {isError ? (
@@ -99,8 +123,8 @@ export function UsersPage() {
               <tbody>
                 {isLoading ? (
                   <SkeletonTableRows cols={6} rows={6} />
-                ) : users.length > 0 ? (
-                  users.map((user: AdminUserResponse) => (
+                ) : filteredUsers.length > 0 ? (
+                  filteredUsers.map((user: AdminUserResponse) => (
                     <tr key={user.id} className={user.deleted ? "table-row--deleted" : undefined}>
                       <td>
                         <Link
@@ -129,16 +153,25 @@ export function UsersPage() {
                 ) : (
                   <tr>
                     <td colSpan={6}>
-                      <div className="empty-state">
-                        <div className="empty-state__icon">?</div>
-                        <p className="empty-state__title">No users yet</p>
-                        <p className="empty-state__description">
-                          Create your first user to get started.
-                        </p>
-                        <Link className="btn btn--sm" to="/users/create">
-                          + Create user
-                        </Link>
-                      </div>
+                      {search.trim() ? (
+                        <div className="empty-state" style={{ padding: "24px 20px" }}>
+                          <p className="empty-state__title">No matches</p>
+                          <p className="empty-state__description">
+                            No users on this page match &ldquo;{search.trim()}&rdquo;
+                          </p>
+                        </div>
+                      ) : (
+                        <div className="empty-state">
+                          <div className="empty-state__icon">?</div>
+                          <p className="empty-state__title">No users yet</p>
+                          <p className="empty-state__description">
+                            Create your first user to get started.
+                          </p>
+                          <Link className="btn btn--sm" to="/users/create">
+                            + Create user
+                          </Link>
+                        </div>
+                      )}
                     </td>
                   </tr>
                 )}
