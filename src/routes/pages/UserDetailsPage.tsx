@@ -5,6 +5,7 @@ import type { AdminUserDetailResponse, PredictionResponse } from "@/lib/api/type
 import { ModelsPredictionStatus } from "@/lib/api/types";
 import { api } from "@/lib/api/sdk";
 import { getScanImageUrl } from "@/lib/api/storage";
+import { Skeleton, SkeletonCard } from "@/components/Skeleton";
 import "./UserDetailsPage.css";
 
 const PREDICTIONS_PAGE_SIZE = 6;
@@ -145,17 +146,61 @@ export function UserDetailsPage() {
   });
 
   if (!userId || isLoading) {
-    return <div className="surface fade-in">Loading profile...</div>;
+    return (
+      <div className="grid">
+        <div>
+          <Link className="btn btn--ghost" to="/">
+            &larr; Back to users
+          </Link>
+        </div>
+        <section className="surface fade-in">
+          <div className="user-profile-header">
+            <Skeleton width={64} height={64} radius={32} />
+            <div className="user-profile-info">
+              <Skeleton width="40%" height={24} style={{ marginBottom: 8 }} />
+              <Skeleton width="25%" height={14} />
+            </div>
+          </div>
+          <div className="grid grid--two" style={{ marginTop: 20 }}>
+            {Array.from({ length: 6 }, (_, i) => (
+              <div key={i} className="surface surface--tight">
+                <Skeleton width="50%" height={12} style={{ marginBottom: 10 }} />
+                <Skeleton width="30%" height={22} />
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="surface fade-in">
+          <Skeleton width="15%" height={20} style={{ marginBottom: 16 }} />
+          <div className="scan-grid">
+            <SkeletonCard />
+            <SkeletonCard />
+            <SkeletonCard />
+          </div>
+        </section>
+      </div>
+    );
   }
 
   if (isError || !data) {
     return (
-      <div className="surface fade-in">
-        <div className="muted">User not found</div>
-        <div style={{ marginTop: 16 }}>
+      <div className="grid">
+        <div>
           <Link className="btn btn--ghost" to="/">
-            Back to users
+            &larr; Back to users
           </Link>
+        </div>
+        <div className="surface fade-in">
+          <div className="empty-state">
+            <div className="empty-state__icon">!</div>
+            <p className="empty-state__title">User not found</p>
+            <p className="empty-state__description">
+              This user may have been deleted or the link is incorrect.
+            </p>
+            <Link className="btn btn--sm" to="/">
+              Back to users
+            </Link>
+          </div>
         </div>
       </div>
     );

@@ -42,10 +42,12 @@ export function LoginPage() {
   return (
     <div className="app-shell">
       <header className="app-shell__header">
-        <div className="brand">TrashScanner Admin</div>
+        <div className="header-left">
+          <div className="brand">TrashScanner Admin</div>
+        </div>
       </header>
-      <main className="app-shell__content">
-        <div className="surface fade-in" style={{ maxWidth: 460, margin: "0 auto" }}>
+      <main className="app-shell__content login-layout">
+        <div className="surface fade-in login-card">
           <h1 className="card-title">Admin sign in</h1>
           <p className="muted" style={{ marginTop: 0 }}>
             Use your admin login to manage platform users.
@@ -56,6 +58,7 @@ export function LoginPage() {
               <input
                 id="login"
                 placeholder="admin"
+                autoComplete="username"
                 {...register("login")}
                 aria-invalid={errors.login ? "true" : undefined}
               />
@@ -69,6 +72,7 @@ export function LoginPage() {
                 id="password"
                 type="password"
                 placeholder="********"
+                autoComplete="current-password"
                 {...register("password")}
                 aria-invalid={errors.password ? "true" : undefined}
               />
