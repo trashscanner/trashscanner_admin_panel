@@ -126,7 +126,7 @@ export function UsersPage() {
                 ) : filteredUsers.length > 0 ? (
                   filteredUsers.map((user: AdminUserResponse) => (
                     <tr key={user.id} className={user.deleted ? "table-row--deleted" : undefined}>
-                      <td>
+                      <td data-label="User">
                         <Link
                           to={`/users/${user.id}`}
                           className="user-cell"
@@ -137,17 +137,17 @@ export function UsersPage() {
                           </span>
                         </Link>
                       </td>
-                      <td>
+                      <td data-label="Role">
                         <span className="badge">{user.role ?? "N/A"}</span>
                       </td>
-                      <td>
+                      <td data-label="Status">
                         <span className="badge badge--muted">
                           {user.stat?.status ?? "N/A"}
                         </span>
                       </td>
-                      <td>{user.stat?.files_scanned ?? 0}</td>
-                      <td>{user.stat?.rating ?? 0}</td>
-                      <td>{formatDate(user.last_login_at)}</td>
+                      <td data-label="Scans">{user.stat?.files_scanned ?? 0}</td>
+                      <td data-label="Rating">{user.stat?.rating ?? 0}</td>
+                      <td data-label="Last login">{formatDate(user.last_login_at)}</td>
                     </tr>
                   ))
                 ) : (

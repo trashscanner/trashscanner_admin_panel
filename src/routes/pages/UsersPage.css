@@ -90,4 +90,109 @@
     margin: 0 -20px;
     padding: 0 20px;
   }
+
+  .users-list-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .users-list-controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
+
+/* ── Mobile card layout ── */
+
+@media (max-width: 640px) {
+  .table-wrap {
+    margin: 0;
+    padding: 0;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+  }
+
+  .table tbody tr:hover {
+    background: rgba(29, 185, 84, 0.06);
+  }
+
+  /* User cell spans the full width */
+  .table tbody tr td:first-child {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 2px;
+  }
+
+  .table tbody tr td {
+    border-bottom: none;
+    padding: 4px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .table tbody tr td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    min-width: 64px;
+  }
+
+  /* User cell shouldn't show its label */
+  .table tbody tr td:first-child::before {
+    display: none;
+  }
+
+  /* Empty state / no matches row should not be a card */
+  .table tbody tr:has(td[colspan]) {
+    display: block;
+    background: none;
+    border: none;
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .table tbody tr:has(td[colspan]) td {
+    display: block;
+  }
+
+  .table tbody tr:has(td[colspan]) td::before {
+    display: none;
+  }
+
+  .table-row--deleted {
+    opacity: 0.5;
+  }
+
+  .pagination {
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
 }
