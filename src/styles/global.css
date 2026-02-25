@@ -104,6 +104,12 @@ img {
   color: var(--accent-strong);
 }
 
+.header-nav__link--active {
+  background: rgba(29, 185, 84, 0.1);
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
 .header-right {
   display: flex;
   gap: 10px;

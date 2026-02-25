@@ -1,6 +1,7 @@
-import { Link, Navigate, Outlet, useNavigate } from "react-router-dom";
+import { Link, Navigate, NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useSession } from "@/lib/auth/useSession";
 import { logout } from "@/lib/auth/session";
+import { Skeleton } from "@/components/Skeleton";
 
 export function AppLayout() {
   const navigate = useNavigate();
@@ -13,9 +14,26 @@ export function AppLayout() {
           <div className="header-left">
             <div className="brand">TrashScanner Admin</div>
           </div>
+          <div className="header-right">
+            <Skeleton width={60} height={24} radius={12} />
+            <Skeleton width={80} height={32} radius={16} />
+          </div>
         </header>
         <main className="app-shell__content">
-          <div className="surface fade-in">Loading session...</div>
+          <div className="surface fade-in">
+            <Skeleton width="30%" height={28} style={{ marginBottom: 14 }} />
+            <Skeleton width="50%" height={16} style={{ marginBottom: 20 }} />
+            <div className="grid grid--two">
+              <div className="surface surface--tight">
+                <Skeleton width="50%" height={12} style={{ marginBottom: 10 }} />
+                <Skeleton width="30%" height={28} />
+              </div>
+              <div className="surface surface--tight">
+                <Skeleton width="50%" height={12} style={{ marginBottom: 10 }} />
+                <Skeleton width="30%" height={28} />
+              </div>
+            </div>
+          </div>
         </main>
       </div>
     );
@@ -38,12 +56,23 @@ export function AppLayout() {
             TrashScanner Admin
           </Link>
           <nav className="header-nav">
-            <Link className="header-nav__link" to="/">
+            <NavLink
+              className={({ isActive }) =>
+                `header-nav__link${isActive ? " header-nav__link--active" : ""}`
+              }
+              to="/"
+              end
+            >
               Users
-            </Link>
-            <Link className="header-nav__link" to="/users/create">
+            </NavLink>
+            <NavLink
+              className={({ isActive }) =>
+                `header-nav__link${isActive ? " header-nav__link--active" : ""}`
+              }
+              to="/users/create"
+            >
               Create user
-            </Link>
+            </NavLink>
           </nav>
         </div>
         <div className="header-right">
