@@ -76,6 +76,38 @@ img {
   align-items: center;
   justify-content: space-between;
   padding: 24px 6vw 16px;
+  gap: 16px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.header-nav__link {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.header-nav__link:hover {
+  background: rgba(29, 185, 84, 0.08);
+  color: var(--accent-strong);
+}
+
+.header-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
 }
 
 .brand {
@@ -83,6 +115,7 @@ img {
   font-size: 1.3rem;
   font-weight: 600;
   letter-spacing: 0.4px;
+  white-space: nowrap;
 }
 
 .app-shell__content {
@@ -163,11 +196,31 @@ img {
   transform: translateY(-1px);
 }
 
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 .btn--ghost {
   background: transparent;
   color: var(--text);
   border: 1px solid var(--border);
   box-shadow: none;
+}
+
+.btn--ghost:hover {
+  background: rgba(29, 185, 84, 0.06);
+}
+
+.btn--ghost:disabled {
+  background: transparent;
+}
+
+.btn--sm {
+  padding: 6px 14px;
+  font-size: 0.85rem;
 }
 
 .field {
@@ -184,9 +237,152 @@ img {
   color: var(--text);
 }
 
-.field input:focus {
+.field select {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%233f6b4f' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  cursor: pointer;
+}
+
+.field input:focus,
+.field select:focus {
   outline: 2px solid rgba(29, 185, 84, 0.25);
   border-color: rgba(29, 185, 84, 0.45);
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.field input[aria-invalid="true"]:focus,
+.field select[aria-invalid="true"]:focus {
+  outline-color: rgba(229, 83, 83, 0.25);
+  border-color: var(--danger);
+}
+
+.field__error {
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+.field__password-wrap {
+  position: relative;
+}
+
+.field__password-wrap input {
+  width: 100%;
+  padding-right: 64px;
+}
+
+.field__password-toggle {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.field__password-toggle:hover {
+  background: var(--bg-muted);
+}
+
+/* ── Alerts ── */
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.alert--danger {
+  background: rgba(229, 83, 83, 0.08);
+  color: var(--danger);
+  border: 1px solid rgba(229, 83, 83, 0.25);
+}
+
+/* ── Toasts ── */
+
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(22, 58, 38, 0.18);
+  font-size: 0.9rem;
+  pointer-events: auto;
+  animation: toastIn 0.35s ease-out;
+  max-width: 380px;
+}
+
+.toast--success {
+  border-color: rgba(29, 185, 84, 0.4);
+}
+
+.toast--error {
+  border-color: rgba(229, 83, 83, 0.4);
+}
+
+.toast--info {
+  border-color: var(--border);
+}
+
+.toast__message {
+  flex: 1;
+}
+
+.toast__close {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0 2px;
+  line-height: 1;
+}
+
+.toast__close:hover {
+  color: var(--text);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .table {
@@ -248,5 +444,29 @@ img {
   .app-shell__header,
   .app-shell__content {
     padding: 20px 5vw;
+  }
+
+  .app-shell__header {
+    flex-wrap: wrap;
+  }
+
+  .header-left {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header-nav {
+    width: 100%;
+    order: 3;
+  }
+
+  .toast-container {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+  }
+
+  .toast {
+    max-width: 100%;
   }
 }

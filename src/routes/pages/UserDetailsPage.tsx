@@ -13,6 +13,8 @@ function formatDateTime(value?: string) {
   if (!value) return "N/A";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
+  // Go zero time: "0001-01-01T00:00:00Z"
+  if (date.getFullYear() <= 1) return "Never";
   return date.toLocaleString("en-US", {
     day: "2-digit",
     month: "short",

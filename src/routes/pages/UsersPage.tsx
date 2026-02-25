@@ -11,6 +11,7 @@ function formatDate(value?: string) {
   if (!value) return "N/A";
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "N/A";
+  if (date.getFullYear() <= 1) return "Never";
   return date.toLocaleDateString("en-US", {
     day: "2-digit",
     month: "short",
@@ -44,10 +45,17 @@ export function UsersPage() {
   return (
     <div className="grid">
       <section className="surface fade-in users-table">
-        <h1 className="card-title">Users</h1>
-        <p className="muted" style={{ marginTop: 0 }}>
-          Manage accounts, activity, and user status.
-        </p>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div>
+            <h1 className="card-title">Users</h1>
+            <p className="muted" style={{ marginTop: 0 }}>
+              Manage accounts, activity, and user status.
+            </p>
+          </div>
+          <Link className="btn" to="/users/create">
+            + Create user
+          </Link>
+        </div>
         <div className="grid grid--two">
           <div className="surface surface--tight">
             <div className="muted">Total users</div>

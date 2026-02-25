@@ -1,0 +1,10 @@
+.create-user-card {
+  max-width: 520px;
+}
+
+.create-user-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding-top: 4px;
+}

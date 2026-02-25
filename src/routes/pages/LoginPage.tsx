@@ -53,8 +53,15 @@ export function LoginPage() {
           <form className="grid" onSubmit={onSubmit}>
             <div className="field">
               <label htmlFor="login">Login</label>
-              <input id="login" placeholder="admin" {...register("login")} />
-              {errors.login && <span className="muted">{errors.login.message}</span>}
+              <input
+                id="login"
+                placeholder="admin"
+                {...register("login")}
+                aria-invalid={errors.login ? "true" : undefined}
+              />
+              {errors.login ? (
+                <span className="field__error">{errors.login.message}</span>
+              ) : null}
             </div>
             <div className="field">
               <label htmlFor="password">Password</label>
@@ -63,10 +70,13 @@ export function LoginPage() {
                 type="password"
                 placeholder="********"
                 {...register("password")}
+                aria-invalid={errors.password ? "true" : undefined}
               />
-              {errors.password && <span className="muted">{errors.password.message}</span>}
+              {errors.password ? (
+                <span className="field__error">{errors.password.message}</span>
+              ) : null}
             </div>
-            {error && <div className="badge badge--muted">{error}</div>}
+            {error ? <div className="alert alert--danger">{error}</div> : null}
             <button className="btn" type="submit" disabled={isSubmitting}>
               {isSubmitting ? "Signing in..." : "Sign in"}
             </button>
